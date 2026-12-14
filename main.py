@@ -13,8 +13,15 @@ CALL = (
 )
 
 
+def validate(call):
+    """Gate is 1-160 UTF-8 chars; the call must carry one exact price."""
+    assert 1 <= len(call) <= 160, len(call)
+    assert call.count("$") == 3 and "18 Dec" in call
+    assert "Friday" in call and "BTC" in call
+
+
 def main():
-    assert 1 <= len(CALL) <= 160, len(CALL)
+    validate(CALL)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(CALL + "\n")
