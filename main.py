@@ -1,0 +1,25 @@
+"""One dated Bitcoin call for Friday 18 Dec 2026.
+
+Spot checked Monday 14 Dec 2026: about $47,670 (Coinbase),
+with the prior day's high near $48,700 (Kraken 24h range).
+The call drifts about 1% lower into expiry-day hedging.
+"""
+import os
+
+CALL = (
+    "Friday 18 Dec: BTC $47,180 \u2014 expiry-day dealer hedging "
+    "holds it near the $47,000 strike after rejection at "
+    "$48,700, with thin holiday bids."
+)
+
+
+def main():
+    assert 1 <= len(CALL) <= 160, len(CALL)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(CALL + "\n")
+    print(CALL)
+
+
+if __name__ == "__main__":
+    main()
