@@ -18,6 +18,9 @@ def validate(call):
     assert 1 <= len(call) <= 160, len(call)
     assert call.count("$") == 3 and "18 Dec" in call
     assert "Friday" in call and "BTC" in call
+    # One checkable number, no range and no two-way hedge.
+    assert "%" not in call and "maybe" not in call.lower()
+    assert call.split("$")[1].startswith("47,180")
 
 
 def main():
